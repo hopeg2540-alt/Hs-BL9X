@@ -5,16 +5,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HS BLOX | أكواد وأخبار روبلوكس</title>
-    
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Google Fonts: Cairo (Arabic) & Orbitron (Gaming English/Codes) -->
+
+    <!-- Google Fonts: Cairo (Arabic) & Orbitron (Codes / Gaming) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
-    
-    <!-- Font Awesome Icons -->
+
+    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <script>
@@ -31,15 +31,14 @@
                         deepnavy: '#091326',
                         icecyan: '#00D4FF',
                         electricblue: '#0077FF',
-                        silvermetal: '#CBD5E1',
                     }
                 }
             }
-        }
+        };
     </script>
 
     <style>
-        /* Custom Metallic & Ice-Blue Glow Styles matching the HS Logo */
+        /* Base dark navy & ice-blue gaming theme */
         body {
             background-color: #050A14;
             color: #F8FAFC;
@@ -47,81 +46,81 @@
             overflow-x: hidden;
         }
 
-        /* Animated Background Canvas */
-        #bg-canvas {
+        /* Animated ice shards & energy background canvas */
+        #ice-bg-canvas {
             position: fixed;
-            top: 0;
-            left: 0;
+            inset: 0;
             width: 100%;
             height: 100%;
             z-index: -1;
             pointer-events: none;
-            background: radial-gradient(circle at 80% 15%, rgba(0, 212, 255, 0.14) 0%, rgba(5, 10, 20, 0.95) 45%, #03060C 100%);
+            background: radial-gradient(circle at 82% 14%, rgba(0, 212, 255, 0.16) 0%, rgba(5, 10, 20, 0.95) 48%, #03060C 100%);
         }
 
-        /* Metallic Text Effect */
-        .metallic-text {
-            background: linear-gradient(180deg, #FFFFFF 0%, #CBD5E1 48%, #64748B 52%, #E2E8F0 100%);
+        /* Metallic silver & ice-blue gradient typography */
+        .metallic-title {
+            background: linear-gradient(180deg, #FFFFFF 0%, #CBD5E1 48%, #64748B 52%, #F1F5F9 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 2px 10px rgba(0, 212, 255, 0.35));
+            filter: drop-shadow(0 0 12px rgba(0, 212, 255, 0.4));
         }
 
-        /* Ice-Blue Glass Card with Metallic Border */
-        .hs-card {
-            background: linear-gradient(145deg, rgba(13, 24, 46, 0.85) 0%, rgba(7, 13, 27, 0.92) 100%);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(148, 163, 184, 0.25);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        /* Glassmorphic card with metallic silver border */
+        .hs-glass-card {
+            background: linear-gradient(145deg, rgba(13, 25, 48, 0.88) 0%, rgba(6, 12, 24, 0.95) 100%);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(203, 213, 225, 0.24);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+            transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
         }
 
-        .hs-card:hover {
-            border-color: rgba(0, 212, 255, 0.55);
-            box-shadow: 0 10px 35px rgba(0, 212, 255, 0.15), inset 0 1px 0 rgba(0, 212, 255, 0.3);
+        .hs-glass-card:hover {
+            border-color: rgba(0, 212, 255, 0.58);
+            box-shadow: 0 12px 34px rgba(0, 212, 255, 0.15), inset 0 1px 0 rgba(0, 212, 255, 0.32);
         }
 
-        /* Metallic Frame for Emblem */
-        .hs-emblem-frame {
-            background: linear-gradient(135deg, #E2E8F0 0%, #64748B 50%, #CBD5E1 100%);
+        /* Metallic emblem housing */
+        .hs-emblem-shell {
+            background: linear-gradient(135deg, #F8FAFC 0%, #94A3B8 48%, #E2E8F0 100%);
             padding: 2.5px;
             border-radius: 16px;
-            box-shadow: 0 0 20px rgba(0, 212, 255, 0.45);
+            box-shadow: 0 0 22px rgba(0, 212, 255, 0.45);
         }
 
-        .hs-emblem-inner {
-            background: radial-gradient(circle at 75% 25%, #0077FF 0%, #061229 60%, #030712 100%);
+        .hs-emblem-core {
+            background: radial-gradient(circle at 75% 25%, #0077FF 0%, #071630 62%, #030712 100%);
             border-radius: 14px;
         }
 
-        /* Glowing Cyan Button */
-        .btn-ice {
+        /* Electric cyan CTA button */
+        .btn-cyan-glow {
             background: linear-gradient(135deg, #00D4FF 0%, #0066FF 100%);
             color: #030712;
             font-weight: 800;
-            box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+            box-shadow: 0 0 16px rgba(0, 212, 255, 0.35);
             transition: all 0.2s ease;
+            cursor: pointer;
         }
 
-        .btn-ice:hover {
+        .btn-cyan-glow:hover {
             transform: translateY(-1px);
-            box-shadow: 0 0 25px rgba(0, 212, 255, 0.75);
-            filter: brightness(1.1);
+            box-shadow: 0 0 24px rgba(0, 212, 255, 0.68);
+            filter: brightness(1.08);
         }
 
-        .btn-ice:active {
-            transform: scale(0.96);
+        .btn-cyan-glow:active {
+            transform: scale(0.97);
         }
 
-        /* Code Pill Styling */
-        .code-box {
-            background: rgba(3, 7, 18, 0.85);
-            border: 1px dashed rgba(0, 212, 255, 0.45);
+        /* Code display pill */
+        .code-pill {
+            background: rgba(3, 7, 18, 0.92);
+            border: 1px dashed rgba(0, 212, 255, 0.48);
             font-family: 'Orbitron', monospace;
-            letter-spacing: 0.06em;
+            letter-spacing: 0.04em;
         }
 
-        /* Custom Scrollbar */
+        /* Custom scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
         }
@@ -131,237 +130,227 @@
         ::-webkit-scrollbar-thumb {
             background: #1E293B;
             border-radius: 4px;
-            border: 1px solid rgba(0, 212, 255, 0.3);
+            border: 1px solid rgba(0, 212, 255, 0.25);
         }
         ::-webkit-scrollbar-thumb:hover {
             background: #00D4FF;
-        }
-
-        @keyframes pulseGlow {
-            0%, 100% { opacity: 0.6; transform: scale(1); }
-            50% { opacity: 1; transform: scale(1.03); }
-        }
-        .animate-glow {
-            animation: pulseGlow 3s infinite ease-in-out;
         }
     </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-icecyan selection:text-abyss">
 
-    <!-- Floating Ice Shards & Energy Particles Background -->
-    <canvas id="bg-canvas"></canvas>
+    <!-- Animated Ice Shards & Energy Canvas -->
+    <canvas id="ice-bg-canvas"></canvas>
 
-    <!-- Toast Notification Container -->
-    <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+    <!-- Toast Notifications Container -->
+    <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2.5 pointer-events-none max-w-sm"></div>
 
-    <!-- Header / Navbar -->
-    <header class="sticky top-0 z-40 border-b border-slate-700/50 bg-[#050A14]/85 backdrop-blur-xl shadow-lg shadow-black/50">
+    <!-- ==================== 1. HEADER ==================== -->
+    <header class="sticky top-0 z-40 border-b border-slate-700/50 bg-[#050A14]/90 backdrop-blur-xl shadow-xl shadow-black/50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
-            <div class="flex flex-wrap items-center justify-between gap-4">
-                
-                <!-- Brand Logo (Inspired by Uploaded HS Metallic Ice Emblem) -->
-                <a href="#" onclick="switchMainTab('codes')" class="flex items-center gap-3.5 group">
-                    <div class="hs-emblem-frame w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center group-hover:scale-105 transition-transform">
-                        <div class="hs-emblem-inner w-full h-full flex items-center justify-center relative overflow-hidden">
-                            <!-- Energy Flare -->
-                            <div class="absolute -top-2 -right-2 w-8 h-8 bg-icecyan/40 rounded-full blur-md"></div>
-                            <!-- Custom Sharp Metallic HS SVG -->
-                            <svg viewBox="0 0 100 80" class="w-10 h-8 sm:w-11 sm:h-9 drop-shadow-[0_0_6px_rgba(0,212,255,0.8)]">
-                                <defs>
-                                    <linearGradient id="metalGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                                        <stop offset="0%" stop-color="#FFFFFF"/>
-                                        <stop offset="45%" stop-color="#CBD5E1"/>
-                                        <stop offset="55%" stop-color="#64748B"/>
-                                        <stop offset="100%" stop-color="#F1F5F9"/>
-                                    </linearGradient>
-                                </defs>
-                                <!-- Sharp H -->
-                                <path d="M12,14 L26,14 L24,34 L40,34 L42,14 L54,14 L49,66 L37,66 L39,44 L23,44 L21,66 L9,66 Z" fill="url(#metalGrad)" stroke="#00D4FF" stroke-width="1.2"/>
-                                <!-- Sharp S -->
-                                <path d="M88,22 L68,22 L66,34 L86,36 L83,66 L54,66 L56,56 L73,56 L75,45 L55,43 L58,14 L89,14 Z" fill="url(#metalGrad)" stroke="#00D4FF" stroke-width="1.2"/>
-                            </svg>
-                        </div>
-                    </div>
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <span class="font-gaming text-2xl sm:text-3xl font-black tracking-wider metallic-text">HS BLOX</span>
-                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-icecyan/15 text-icecyan border border-icecyan/40">PRO</span>
-                        </div>
-                        <p class="text-xs text-slate-400 font-semibold">مركز أكواد وأخبار روبلوكس الحصرية</p>
-                    </div>
-                </a>
+            <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3.5">
 
-                <!-- Navigation Tabs -->
-                <nav class="flex flex-wrap items-center gap-1.5 sm:gap-2 bg-slate-900/80 p-1.5 rounded-2xl border border-slate-700/60">
-                    <button id="nav-codes" onclick="switchMainTab('codes')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 bg-gradient-to-l from-icecyan to-electricblue text-abyss shadow-md shadow-icecyan/25">
-                        <i class="fa-solid fa-key"></i>
-                        <span>أكواد الألعاب</span>
-                    </button>
-                    <button id="nav-suggestions" onclick="switchMainTab('suggestions')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition-all flex items-center gap-2">
-                        <i class="fa-solid fa-lightbulb"></i>
-                        <span>اقتراحات المابات</span>
-                    </button>
-                    <button id="nav-comments" onclick="switchMainTab('comments')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition-all flex items-center gap-2">
-                        <i class="fa-solid fa-comments"></i>
-                        <span>التعليقات</span>
-                    </button>
-                    <button id="nav-news" onclick="switchMainTab('news')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition-all flex items-center gap-2">
-                        <i class="fa-solid fa-newspaper"></i>
-                        <span>أخبار روبلوكس</span>
-                    </button>
-                </nav>
+                <!-- Brand Logo + Live GitHub Pages Badge -->
+                <div class="flex flex-wrap items-center justify-between sm:justify-start gap-3.5">
+                    <a href="#codes" data-nav-tab="codes" class="flex items-center gap-3 group cursor-pointer">
+                        <div class="hs-emblem-shell w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center group-hover:scale-105 transition-transform">
+                            <div class="hs-emblem-core w-full h-full flex items-center justify-center relative overflow-hidden">
+                                <div class="absolute -top-2 -right-2 w-8 h-8 bg-icecyan/40 rounded-full blur-md"></div>
+                                <!-- Metallic HS Emblem SVG with Ice Glow -->
+                                <svg viewBox="0 0 100 80" class="w-10 h-8 sm:w-11 sm:h-9 drop-shadow-[0_0_8px_rgba(0,212,255,0.85)]" aria-label="HS Emblem">
+                                    <defs>
+                                        <linearGradient id="hsSilverMetal" x1="0%" y1="0%" x2="0%" y2="100%">
+                                            <stop offset="0%" stop-color="#FFFFFF"/>
+                                            <stop offset="46%" stop-color="#CBD5E1"/>
+                                            <stop offset="54%" stop-color="#64748B"/>
+                                            <stop offset="100%" stop-color="#F1F5F9"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <!-- H -->
+                                    <path d="M11,14 L25,14 L23,34 L39,34 L41,14 L53,14 L48,66 L36,66 L38,44 L22,44 L20,66 L8,66 Z" fill="url(#hsSilverMetal)" stroke="#00D4FF" stroke-width="1.3"/>
+                                    <!-- S -->
+                                    <path d="M89,22 L69,22 L67,34 L87,36 L84,66 L54,66 L56,56 L74,56 L76,45 L55,43 L58,14 L90,14 Z" fill="url(#hsSilverMetal)" stroke="#00D4FF" stroke-width="1.3"/>
+                                    <!-- Ice Sparkle -->
+                                    <polygon points="84,8 86,13 91,15 86,17 84,22 82,17 77,15 82,13" fill="#00D4FF"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-gaming text-2xl sm:text-3xl font-black tracking-wider metallic-title">HS BLOX</span>
+                                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-icecyan/15 text-icecyan border border-icecyan/40">ROBLOX</span>
+                            </div>
+                            <p class="text-xs text-slate-400 font-semibold">أخبار التحديثات وأكواد الألعاب الشغالة</p>
+                        </div>
+                    </a>
 
-                <!-- Quick Add Button (For User to Add More Codes/News Easily) -->
-                <button onclick="openAddModal()" class="btn-ice px-4 py-2.5 rounded-xl text-sm flex items-center gap-2">
-                    <i class="fa-solid fa-plus-circle"></i>
-                    <span>إضافة كود / خبر</span>
-                </button>
+                    <!-- Live GitHub Pages Link Badge -->
+                    <a href="https://hopeg2540-alt.github.io/Hs-BLoX/" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-icecyan/35 text-xs font-bold text-cyan-200 transition-all shadow-sm shadow-icecyan/10"
+                       title="رابط الموقع المباشر على GitHub Pages">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+                        <i class="fa-brands fa-github text-icecyan text-sm"></i>
+                        <span class="font-gaming text-[11px] truncate max-w-[175px] sm:max-w-[230px]">hopeg2540-alt.github.io/Hs-BLoX</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-icecyan"></i>
+                    </a>
+                </div>
+
+                <!-- Navigation Tabs + Quick Add Button -->
+                <div class="flex flex-wrap items-center justify-between xl:justify-end gap-2.5">
+                    <nav class="flex flex-wrap items-center gap-1.5 bg-slate-900/90 p-1.5 rounded-2xl border border-slate-700/60" aria-label="أقسام الموقع">
+                        <button type="button" id="nav-codes" data-nav-tab="codes"
+                                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 cursor-pointer bg-gradient-to-l from-icecyan to-electricblue text-abyss shadow-md shadow-icecyan/25">
+                            <i class="fa-solid fa-key"></i>
+                            <span>الأكواد</span>
+                        </button>
+                        <button type="button" id="nav-news" data-nav-tab="news"
+                                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition-all flex items-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-newspaper"></i>
+                            <span>أخبار روبلوكس</span>
+                        </button>
+                        <button type="button" id="nav-suggestions" data-nav-tab="suggestions"
+                                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition-all flex items-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-lightbulb"></i>
+                            <span>اقتراحات المابات</span>
+                        </button>
+                        <button type="button" id="nav-comments" data-nav-tab="comments"
+                                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition-all flex items-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-comments"></i>
+                            <span>التعليقات</span>
+                        </button>
+                    </nav>
+
+                    <button type="button" id="open-add-modal-btn"
+                            class="btn-cyan-glow px-4 py-2.5 rounded-xl text-xs sm:text-sm flex items-center gap-2 shrink-0">
+                        <i class="fa-solid fa-plus-circle"></i>
+                        <span>إضافة كود / ماب / خبر</span>
+                    </button>
+                </div>
             </div>
         </div>
     </header>
 
-    <!-- Hero Banner -->
-    <section class="relative pt-8 pb-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
-        <div class="hs-card rounded-3xl p-6 sm:p-8 relative overflow-hidden border-slate-500/30">
-            <!-- Decorative Glow -->
-            <div class="absolute -left-16 -top-16 w-64 h-64 bg-icecyan/15 rounded-full blur-3xl pointer-events-none"></div>
-            <div class="absolute -right-16 -bottom-16 w-64 h-64 bg-electricblue/20 rounded-full blur-3xl pointer-events-none"></div>
+    <!-- ==================== HERO BANNER ==================== -->
+    <section class="pt-7 pb-5 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+        <div class="hs-glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+            <div class="absolute -left-20 -top-20 w-72 h-72 bg-icecyan/15 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -right-20 -bottom-20 w-72 h-72 bg-electricblue/20 rounded-full blur-3xl pointer-events-none"></div>
 
             <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-6">
                 <div class="text-center lg:text-right max-w-2xl">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-icecyan/10 border border-icecyan/30 text-icecyan text-xs font-bold mb-3">
-                        <span class="w-2 h-2 rounded-full bg-icecyan animate-ping"></span>
-                        <span>تحديث مستمر لأحدث الأكواد الشغالة 100%</span>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-icecyan/10 border border-icecyan/35 text-icecyan text-xs font-bold mb-3">
+                        <i class="fa-solid fa-snowflake"></i>
+                        <span>إصدار HS BLOX الجليدي • بحث فوري وعرض شامل</span>
                     </div>
-                    <h1 class="text-2xl sm:text-4xl font-black leading-tight mb-3">
-                        احصل على أحدث <span class="text-icecyan drop-shadow-[0_0_12px_rgba(0,212,255,0.5)]">أكواد روبلوكس</span> وأخبار التحديثات أولاً بأول
+                    <h1 class="text-2xl sm:text-4xl font-black leading-tight mb-2.5">
+                        أحدث <span class="text-icecyan drop-shadow-[0_0_12px_rgba(0,212,255,0.5)]">أكواد روبلوكس</span> وأخبار التحديثات في مكان واحد
                     </h1>
                     <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-                        انسخ أكواد <strong>Blox Fruits</strong>، <strong>Dress To Impress</strong>، <strong>Grow a Garden</strong> و <strong>Keyboard</strong> بضغطة زر واحدة، واقترح ماباتك المفضلة وشارك رأيك في التعليقات!
+                        انسخ أكواد <strong>Dress To Impress</strong> و <strong>Blox Fruits</strong> و <strong>Grow a Garden</strong> و <strong>Keyboard</strong> بضغطة واحدة، واستخدم البحث أو اضغط <strong>الكل</strong> لعرض جميع الأكواد فوراً.
                     </p>
                 </div>
 
-                <!-- Live Stats Box -->
+                <!-- Summary Counters -->
                 <div class="grid grid-cols-3 gap-3 sm:gap-4 w-full lg:w-auto">
-                    <div class="bg-slate-950/70 border border-slate-700/60 rounded-2xl p-3.5 text-center">
-                        <div id="stat-games" class="font-gaming text-2xl sm:text-3xl font-black text-icecyan">4</div>
+                    <div class="bg-slate-950/75 border border-slate-700/60 rounded-2xl p-3.5 text-center">
+                        <div id="stat-games" class="font-gaming text-2xl sm:text-3xl font-black text-icecyan">0</div>
                         <div class="text-xs text-slate-400 font-bold mt-1">مابات متاحة</div>
                     </div>
-                    <div class="bg-slate-950/70 border border-slate-700/60 rounded-2xl p-3.5 text-center">
-                        <div id="stat-codes" class="font-gaming text-2xl sm:text-3xl font-black text-white">37</div>
-                        <div class="text-xs text-slate-400 font-bold mt-1">كود نشط</div>
+                    <div class="bg-slate-950/75 border border-slate-700/60 rounded-2xl p-3.5 text-center">
+                        <div id="stat-codes" class="font-gaming text-2xl sm:text-3xl font-black text-white">0</div>
+                        <div class="text-xs text-slate-400 font-bold mt-1">كود متاح</div>
                     </div>
-                    <div class="bg-slate-950/70 border border-slate-700/60 rounded-2xl p-3.5 text-center">
-                        <div id="stat-comments" class="font-gaming text-2xl sm:text-3xl font-black text-sky-400">0</div>
-                        <div class="text-xs text-slate-400 font-bold mt-1">تعليق واقتراح</div>
+                    <div class="bg-slate-950/75 border border-slate-700/60 rounded-2xl p-3.5 text-center">
+                        <div id="stat-community" class="font-gaming text-2xl sm:text-3xl font-black text-sky-400">0</div>
+                        <div class="text-xs text-slate-400 font-bold mt-1">مشاركة مجتمعية</div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- MAIN CONTENT AREA -->
+    <!-- ==================== MAIN CONTENT ==================== -->
     <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 w-full">
 
-        <!-- ==================== TAB 1: GAME CODES ==================== -->
-        <div id="section-codes" class="space-y-6">
-            
+        <!-- TAB 1: CODES -->
+        <section id="tab-codes" class="space-y-6">
             <!-- Search & Category Filter Bar -->
-            <div class="hs-card rounded-2xl p-4 flex flex-col md:flex-row items-center justify-between gap-4">
-                <!-- Search Input -->
-                <div class="relative w-full md:w-96">
-                    <i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-icecyan"></i>
-                    <input type="text" id="search-input" oninput="renderGames()" placeholder="ابحث عن ماب، كود، أو جائزة (مثال: Garden, Keyboard, EXP)..." 
-                        class="w-full bg-slate-950/80 border border-slate-700 focus:border-icecyan rounded-xl py-2.5 pr-11 pl-4 text-sm text-white placeholder-slate-400 outline-none transition-all">
+            <div class="hs-glass-card rounded-2xl p-4 flex flex-col lg:flex-row items-center justify-between gap-4">
+                <!-- Search by Game / Map / Code / Reward -->
+                <div class="relative w-full lg:w-96 flex items-center">
+                    <i class="fa-solid fa-magnifying-glass absolute right-4 text-icecyan pointer-events-none"></i>
+                    <input type="text" id="search-codes-input" autocomplete="off"
+                           placeholder="ابحث باسم اللعبة، الماب، الكود، أو الجائزة..."
+                           class="w-full bg-slate-950/90 border border-slate-700 focus:border-icecyan rounded-xl py-2.5 pr-11 pl-10 text-sm text-white placeholder-slate-400 outline-none transition-all">
+                    <button type="button" id="clear-search-btn" title="مسح البحث" aria-label="مسح البحث"
+                            class="hidden absolute left-3 text-slate-400 hover:text-white cursor-pointer">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                    </button>
                 </div>
 
-                <!-- Category Pills -->
-                <div class="flex flex-wrap items-center gap-2 w-full md:w-auto justify-center md:justify-end">
-                    <button onclick="setGameCategory('all')" data-cat="all" class="cat-pill active-pill px-4 py-2 rounded-xl text-xs font-bold bg-icecyan text-abyss transition-all">
-                        الكل (4)
+                <!-- Category Filter Pills -->
+                <div id="category-filters" class="flex flex-wrap items-center justify-center lg:justify-end gap-2 w-full lg:w-auto">
+                    <button type="button" data-cat="all"
+                            class="cat-filter-btn px-4 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer bg-icecyan text-abyss shadow-sm shadow-icecyan/30">
+                        الكل
                     </button>
-                    <button onclick="setGameCategory('action')" data-cat="action" class="cat-pill px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-700 hover:border-icecyan transition-all">
-                        أكشن ومغامرات
+                    <button type="button" data-cat="anime-action"
+                            class="cat-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer bg-slate-900 text-slate-300 border border-slate-700 hover:border-icecyan">
+                        أنمي وأكشن
                     </button>
-                    <button onclick="setGameCategory('fashion')" data-cat="fashion" class="cat-pill px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-700 hover:border-icecyan transition-all">
-                        تصميم وأزياء
+                    <button type="button" data-cat="fashion"
+                            class="cat-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer bg-slate-900 text-slate-300 border border-slate-700 hover:border-icecyan">
+                        أزياء وإكسسوارات
                     </button>
-                    <button onclick="setGameCategory('simulation')" data-cat="simulation" class="cat-pill px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-700 hover:border-icecyan transition-all">
+                    <button type="button" data-cat="simulation"
+                            class="cat-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer bg-slate-900 text-slate-300 border border-slate-700 hover:border-icecyan">
                         محاكاة ومهارة
                     </button>
                 </div>
             </div>
 
+            <!-- Active Filter Status Bar -->
+            <div id="filter-status-bar" class="flex flex-wrap items-center justify-between gap-2 px-2 text-xs text-slate-300">
+                <div id="filter-summary-text" class="font-bold">عرض جميع الأكواد المتاحة</div>
+                <button type="button" id="reset-filters-btn" class="hidden text-icecyan hover:underline font-bold cursor-pointer">
+                    إعادة ضبط البحث والفلتر
+                </button>
+            </div>
+
             <!-- Games & Codes Container -->
-            <div id="games-container" class="space-y-8">
-                <!-- Populated dynamically via JS -->
-            </div>
-        </div>
+            <div id="games-list" class="space-y-8"></div>
+        </section>
 
-        <!-- ==================== TAB 2: COMMUNITY MAP SUGGESTIONS ==================== -->
-        <div id="section-suggestions" class="hidden space-y-6">
+        <!-- TAB 2: ROBLOX NEWS -->
+        <section id="tab-news" class="hidden space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <h2 class="text-xl sm:text-2xl font-black flex items-center gap-2.5">
+                    <span class="w-2 h-7 rounded-full bg-icecyan inline-block"></span>
+                    <span>أخبار وتحديثات روبلوكس</span>
+                </h2>
+                <button type="button" id="open-news-modal-btn" class="btn-cyan-glow px-4 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>إضافة خبر جديد</span>
+                </button>
+            </div>
+
+            <div id="news-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- TAB 3: MAP SUGGESTIONS -->
+        <section id="tab-suggestions" class="hidden space-y-6">
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <!-- Submit New Map Suggestion Form -->
-                <div class="hs-card rounded-3xl p-6 h-fit border-icecyan/30">
-                    <h2 class="text-xl font-black mb-2 flex items-center gap-2 text-icecyan">
-                        <i class="fa-solid fa-wand-sparkles"></i>
-                        <span>اقترح ماب جديد</span>
+                <!-- Suggestion Form -->
+                <div class="hs-glass-card rounded-3xl p-6 h-fit border-icecyan/35">
+                    <h2 class="text-xl font-black mb-1.5 flex items-center gap-2 text-icecyan">
+                        <i class="fa-solid fa-lightbulb"></i>
+                        <span>اقترح ماباً لإضافة أكواده</span>
                     </h2>
                     <p class="text-xs text-slate-400 mb-5 leading-relaxed">
-                        في ماب معين في روبلوكس عايزنا نضيف أكواده قريباً؟ اكتب اسمه هنا وخلي الناس تصوّت له!
+                        اكتب اسم الماب الذي تريد إضافة أكواده قريباً، ويمكن للزوار التصويت لرفع أولويته.
                     </p>
 
-                    <form onsubmit="handleAddSuggestion(event)" class="space-y-4">
+                    <form id="suggestion-form" class="space-y-4">
                         <div>
-                            <label class="block text-xs font-bold text-slate-300 mb-1">اسم الماب في روبلوكس *</label>
-                            <input type="text" id="sug-map-name" required placeholder="مثال: Brookhaven RP أو Pet Simulator 99"
-                                class="w-full bg-slate-950/90 border border-slate-700 focus:border-icecyan rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-slate-300 mb-1">اسمك (اختياري)</label>
-                            <input type="text" id="sug-user-name" placeholder="مثال: Ahmed_RBX"
-                                class="w-full bg-slate-950/90 border border-slate-700 focus:border-icecyan rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-slate-300 mb-1">ملاحظة أو رابط الماب (اختياري)</label>
-                            <textarea id="sug-reason" rows="2" placeholder="اكتب سبب اقتراحك أو نوع الأكواد اللي محتاجها..."
-                                class="w-full bg-slate-950/90 border border-slate-700 focus:border-icecyan rounded-xl px-3.5 py-2.5 text-sm text-white outline-none"></textarea>
-                        </div>
-                        <button type="submit" class="btn-ice w-full py-3 rounded-xl text-sm flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-paper-plane"></i>
-                            <span>إرسال الاقتراح للتصويت</span>
-                        </button>
-                    </form>
-                </div>
-
-                <!-- Suggestions List with Upvotes -->
-                <div class="lg:col-span-2 space-y-4">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <h3 class="text-lg sm:text-xl font-black flex items-center gap-2">
-                            <span class="w-2 h-6 rounded-full bg-icecyan inline-block"></span>
-                            <span>مابات مقترحة من اللاعبين (صوّت للأهم)</span>
-                        </h3>
-                        <span id="db-status-sug" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-900 border border-slate-700 text-slate-300">جاري التحقق من الاتصال...</span>
-                    </div>
-
-                    <div id="suggestions-container" class="space-y-3">
-                        <!-- Populated dynamically via JS -->
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- ==================== TAB 3: COMMENTS & COMMUNITY DISCUSSION ==================== -->
-        <div id="section-comments" class="hidden space-y-6">
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <!-- Add Comment Card -->
-                <div class="hs-card rounded-3xl p-6 h-fit border-icecyan/30">
-                    <h2 class="text-xl font-black mb-2 flex items-center gap-2 text-icecyan">
-                        <i class="fa-solid fa-comment-dots"></i>
-                        <span>أضف تعليقك</span>
-                    </h2>
-                    <p class="text-xs text-slate-400 mb-5 leading-relaxed">
-                        شاركنا تجربتك مع الأكواد، اكتب استفسارك، أو اترك كلمة حلوة للمجتمع!
-                    </p>
-
-                    <form onsubmit="handl
+                            <label class="block text-xs font-bold text-slate-300 mb-1">اسم الماب *</label>
+                            <input type="text" id="suggestion-map-input" required placeholder="مثال: B
