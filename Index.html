@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HS BLOX — by.hossam9</title>
+  <style>
+    :root {
+      --bg-main: #060a13;
+      --bg-card: #0d1526;
+      --bg-elevated: #142038;
+      --line: rgba(148, 163, 184, 0.16);
+      --text-main: #f8fafc;
+      --text-dim: #94a3b8;
+      --accent-cyan: #22d3ee;
+      --accent-cyan-bg: rgba(34, 211, 238, 0.13);
+      --accent-gold: #fbbf24;
+      --accent-gold-bg: rgba(251, 191, 36, 0.14);
+      --discord-bg: rgba(88, 101, 242, 0.18);
+      --discord-border: rgba(88, 101, 242, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background:
+        radial-gradient(circle at 85% 5%, rgba(34, 211, 238, 0.14), transparent 36%),
+        radial-gradient(circle at 12% 90%, rgba(251, 191, 36, 0.10), transparent 36%),
+        var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.65;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .watermark {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-size: clamp(3.5rem, 13vw, 9.5rem);
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: rgba(255, 255, 255, 0.022);
+      transform: rotate(-16deg);
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+    }
+
+    .wrap {
+      width: min(1180px, 92vw);
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(6, 10, 19, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 0;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      color: #04101c;
+      background: linear-gradient(135deg, var(--accent-cyan), #60a5fa);
+    }
+
+    .logo-title {
+      font-weight: 900;
+      font-size: 1.2rem;
+      letter-spacing: 0.4px;
+    }
+
+    .creator-pill {
+      background: var(--accent-cyan-bg);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .discord-top-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--discord-bg);
+      border: 1px solid var(--discord-border);
+      text-decoration: none;
+      font-size: 1.2rem;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .discord-top-link:hover {
+      transform: translateY(-1px) scale(1.04);
+      background: rgba(88, 101, 242, 0.28);
+      border-color: #818cf8;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--line);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent-cyan);
+      transform: translateY(-1px);
+    }
+
+    .btn.active {
+      background: var(--accent-cyan);
+      color: #04101c;
+      border-color: var(--accent-cyan);
+    }
+
+    .btn.cyan {
+      background: var(--accent-cyan);
+      color: #04101c;
+      border-color: var(--accent-cyan);
+    }
+
+    .banner {
+      margin: 22px 0 18px;
+      background: linear-gradient(125deg, var(--bg-elevated), var(--bg-card));
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .banner-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .banner h1 {
+      font-size: clamp(1.35rem, 2.8vw, 2rem);
+      margin-bottom: 4px;
+    }
+
+    .banner p {
+      color: var(--text-dim);
+      font-size: 0.95rem;
+    }
+
+    .search-input {
+      width: min(350px, 100%);
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--bg-main);
+      color: var(--text-main);
+      font-size: 0.94rem;
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: rgba(6, 10, 19, 0.55);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stat-box span {
+      color: var(--text-dim);
+      font-size: 0.85rem;
+    }
+
+    .stat-box strong {
+      color: var(--accent-cyan);
+      font-size: 1.15rem;
+    }
+
+    .page-view {
+      display: none;
+      padding-bottom: 52px;
+    }
+
+    .page-view.active {
+      display: block;
+      animation: viewAppear 0.22s ease;
+    }
+
+    @keyframes viewAppear {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .view-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .auto-pill {
+      background: var(--accent-cyan-bg);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .codes-layout {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--accent-cyan-bg);
+      color: var(--accent-cyan);
+      margin-bottom: 6px;
+    }
+
+    .badge.gold {
+      background: var(--accent-gold-bg);
+      color: var(--accent-gold);
+    }
+
+    .code-box {
+      background: var(--bg-main);
+      border: 1px dashed rgba(34, 211, 238, 0.45);
+      border-radius: 9px;
+      padding: 9px 11px;
+      font-family: monospace;
+      font-size: 0.96rem;
+      color: var(--accent-gold);
+      word-break: break-all;
+    }
+
+    .news-timeline {
+      display: grid;
+      gap: 12px;
+    }
+
+    .editor-box {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 16px;
+      display: grid;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg-main);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.93rem;
+    }
+
+    .vote-item {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 18px 0;
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.9rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .toast-bar {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--accent-cyan);
+      color: var(--text-main);
+      padding: 10px 16px;
+      border-radius: 12px;
+      z-index: 70;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: 0.2s ease;
+      pointer-events: none;
+    }
+
+    .toast-bar.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="watermark">by.hossam9</div>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="logo-area">
+        <div class="logo-mark">HS</div>
+        <span class="logo-title">HS BLOX</span>
+        <span class="creator-pill">by.hossam9</span>
+        <a
+          class="discord-top-link"
+          href="https://discord.gg/eecGNNwTG"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="ديسكورد HS BLOX"
+          aria-label="ديسكورد HS BLOX"
+        >💬</a>
+      </div>
+
+      <nav class="nav-tabs" id="navTabs">
+        <button class="btn active" data-page="codesPage">الأكواد</button>
+        <button class="btn" data-page="gamesPage">أخبار الألعاب</button>
+        <button class="btn" data-page="eduPage">أخبار التعليم المصري</button>
+        <button class="btn" data-page="mapsPage">اقتراحات المابات</button>
+        <button class="btn" data-page="commentsPage">التعليقات</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="banner">
+      <div class="banner-top">
+        <div>
+          <h1>مركز HS BLOX — بإشراف <span style="color:var(--accent-cyan)">by.hossam9</span></h1>
+          <p>تبديل كامل للصفحة حسب القسم، أخبار كاملة، وإضافة أخبار تلقائية بالذكاء الاصطناعي (AI).</p>
+        </div>
+        <input type="search" id="globalSearch" class="search-input" placeholder="ابحث في الأكواد أو الأخبار..." />
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-box"><span>الأكواد المتاحة</span><strong id="statCodes">0</strong></div>
+        <div class="stat-box"><span>أخبار الألعاب</span><strong id="statGames">0</strong></div>
+        <div class="stat-box"><span>التعليم المصري</span><strong id="statEdu">0</strong></div>
+        <div class="stat-box"><span>اقتراحات المابات</span><strong id="statMaps">0</strong></div>
+      </div>
+    </section>
+
+    <section id="codesPage" class="page-view active">
+      <div class="view-header">
+        <h2>أكواد الألعاب</h2>
+      </div>
+      <div class="filter-row" id="gameFilterBar">
+        <button class="btn active" data-game="الكل">الكل</button>
+        <button class="btn" data-game="Dress To Impress">Dress To Impress</button>
+        <button class="btn" data-game="Blox Fruits">Blox Fruits</button>
+        <button class="btn" data-game="Grow a Garden">Grow a Garden</button>
+        <button class="btn" data-game="Keyboard">Keyboard</button>
+      </div>
+      <div class="filter-row" id="bfSubBar" style="display:none;">
+        <button class="btn active" data-bf="الكل">Blox Fruits: الكل</button>
+        <button class="btn" data-bf="ضعف الخبرة">ضعف الخبرة (2x EXP)</button>
+        <button class="btn" data-bf="إعادة تعيين الإحصائيات">إعادة تعيين الإحصائيات</button>
+        <button class="btn" data-bf="الألقاب">الألقاب</button>
+      </div>
+      <div class="codes-layout" id="codesContainer"></div>
+    </section>
+
+    <section id="gamesPage" class="page-view">
+      <div class="view-header">
+        <h2>أخبار الألعاب والتحديثات</h2>
+        <span class="auto-pill">الـ AI يضيف الأخبار تلقائياً</span>
+      </div>
+      <div class="news-timeline" id="gamesNewsContainer"></div>
+    </section>
+
+    <section id="eduPage" class="page-view">
+      <div class="view-header">
+        <h2>أخبار التعليم المصري</h2>
+        <span class="auto-pill">الـ AI يضيف الأخبار تلقائياً</span>
+      </div>
+      <div class="news-timeline" id="eduNewsContainer"></div>
+    </section>
+
+    <section id="mapsPage" class="page-view">
+      <div class="view-header">
+        <h2>اقتراحات المابات والتصويت</h2>
+      </div>
+      <form class="editor-box" id="addMapForm">
+        <input type="text" id="newMapTitle" placeholder="اسم الماب المقترح..." required />
+        <input type="text" id="newMapIdea" placeholder="وصف مختصر لفكرة الماب..." required />
+        <button type="submit" class="btn cyan">إضافة المقترح</button>
+      </form>
+      <div class="news-timeline" id="mapsContainer"></div>
+    </section>
+
+    <section id="commentsPage" class="page-view">
+      <div class="view-header">
+        <h2>تعليقات الأعضاء</h2>
+      </div>
+      <form class="editor-box" id="addCommentForm">
+        <input type="text" id="commentName" placeholder="الاسم..." required />
+        <textarea id="commentBody" rows="3" placeholder="اكتب رسالتك أو تعليقك..." required></textarea>
+        <button type="submit" class="btn cyan">إرسال التعليق</button>
+      </form>
+      <div class="news-timeline" id="commentsContainer"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">HS BLOX &copy; 2026 — تصميم وتطوير <strong>by.hossam9</strong></div>
+  </footer>
+
+  <div class="toast-bar" id="toastBar"></div>
+
+  <script>
+    (function () {
+      const DB_KEY = "hs_blox_hossam9_discord_v1";
+      const AI_INTERVAL_MS = 5 * 60 * 1000;
+
+      const aiGameNewsPool = [
+        {
+          title: "تحديثات وأحداث أسبوعية في روبلوكس ومكافآت الفعاليات",
+          body: "تستمر الألعاب الكبرى في روبلوكس بإطلاق فعاليات موسمية وتحديات يومية تمنح اللاعبين جوائز وعملات إضافية، مع تحديث مستمر لقائمة الأكواد الفعالة داخل HS BLOX."
+        },
+        {
+          title: "دليل سريع لاستغلال أوقات ضعف الخبرة في Blox Fruits",
+          body: "الجمع بين مهام الجزر المتقاربة وتفعيل تعزيز الخبرة يختصر وقت التلفيل بشكل ملحوظ، مع أهمية التحقق من الأكواد الجديدة أولاً بأول."
+        },
+        {
+          title: "أفكار مابات جماعية مقترحة للمنافسة والتعاون",
+          body: "الألعاب التي تعتمد على المهام التعاونية والسباقات السريعة تحظى بإقبال واسع، ويمكن للمجتمع التصويت على الأفكار المفضلة في قسم اقتراحات المابات."
+        }
+      ];
+
+      const aiEduNewsPool = [
+        {
+          title: "متابعة الخطة الدراسية وتنظيم مواعيد المذاكرة في مصر",
+          body: "ينصح بتقسيم المنهج إلى وحدات أسبوعية محددة مع تخصيص وقت يومي للمراجعة وحل الأسئلة التطبيقية لتثبيت المعلومات دون ضغط."
+        },
+        {
+          title: "استعدادات الطلاب للامتحانات وتجنب تراكم الدروس",
+          body: "الاعتماد على ملخصات مختصرة لكل مادة ومراجعة النقاط الصعبة أولاً بأول يساعد الطلاب على الحفاظ على مستوى ثابت طوال الفصل الدراسي."
+        },
+        {
+          title: "توازن فترات المذاكرة والراحة لرفع التركيز الدراسي",
+          body: "العمل بنظام فترات تركيز متوسطة تتخللها استراحات قصيرة بعيداً عن المشتتات يعزز الذاكرة والانتباه أثناء الدراسة."
+        }
+      ];
+
+      const initialStore = {
+        lastAiRun: 0,
+        aiIndex: 0,
+        codes: [
+          { id: 1, game: "Blox Fruits", sub: "ضعف الخبرة", code: "KITT_RESET", reward: "ضعف الخبرة / إعادة تعيين" },
+          { id: 2, game: "Blox Fruits", sub: "إعادة تعيين الإحصائيات", code: "SUB2UNCLEKIZARU", reward: "إعادة تعيين الإحصائيات" },
+          { id: 3, game: "Blox Fruits", sub: "الألقاب", code: "BIGNEWS", reward: "لقب داخل اللعبة" },
+          { id: 4, game: "Dress To Impress", sub: "الكل", code: "CH00P1E_1S_B4CK", reward: "قطعة أزياء حصرية" },
+          { id: 5, game: "Grow a Garden", sub: "الكل", code: "GARDENBOOST", reward: "تسريع نمو النباتات" },
+          { id: 6, game: "Keyboard", sub: "الكل", code: "KEY100", reward: "مكافأة نقاط" }
+        ],
+        gamesNews: [
+          {
+            id: 101,
+            tag: "أخبار الألعاب • AI",
+            title: "انطلاق جولة جديدة من التحديثات والأكواد الترويجية في روبلوكس",
+            body: "شهدت أبرز ألعاب روبلوكس إضافات جديدة ومهام موسمية متنوعة، مع مراجعة الأكواد المتاحة للتأكد من عملها وتسهيل نسخها بضغطة واحدة للاعبين."
+          },
+          {
+            id: 102,
+            tag: "Blox Fruits • AI",
+            title: "نصائح ترتيب الإحصائيات وتطوير المستويات بكفاءة",
+            body: "يُفضّل تركيز نقاط الإحصائيات حسب أسلوب اللعب الأساسي سواء في القتال القريب أو الفاكهة أو الدفاع، مع الاستفادة من أكواد إعادة التعيين عند تغيير التوزيع."
+          }
+        ],
+        eduNews: [
+          {
+            id: 201,
+            tag: "التعليم المصري • AI",
+            title: "متابعة القرارات التعليمية وجداول الدراسة للطلاب في مصر",
+            body: "تشمل المتابعة التعليمية الالتزام بالحضور والمشاركة الصفية ومتابعة التقييمات المستمرة والواجبات لضمان تقييم شامل ودقيق للطالب خلال العام الدراسي."
+          },
+          {
+            id: 202,
+            tag: "نصائح دراسية • AI",
+            title: "خطة عملية للمراجعة الأسبوعية وحل نماذج الامتحانات",
+            body: "تخصيص يوم أسبوعي لمراجعة ما تم شرحه وحل تدريبات متنوعة يكشف نقاط الضعف مبكراً ويمنح الطالب ثقة أكبر قبل موعد الاختبارات."
+          }
+        ],
+        maps: [
+          { id: 301, name: "ماب سباق السحب", desc: "مضمار سباق سريع فوق السحاب مع عقبات ممتعة.", votes: 19 }
+        ],
+        comments: [
+          { id: 401, author: "by.hossam9", text: "مرحباً بكم في HS BLOX." }
+        ]
+      };
+
+      let store = readStore();
+      let selectedGame = "الكل";
+      let selectedBf = "الكل";
+      let queryText = "";
+
+      function cloneInitial() {
+        return JSON.parse(JSON.stringify(initialStore));
+      }
+
+      function readStore() {
+        try {
+          const raw = localStorage.getItem(DB_KEY);
+          if (!raw) return cloneInitial();
+          return { ...cloneInitial(), ...JSON.parse(raw) };
+        } catch (_) {
+          return cloneInitial();
+        }
+      }
+
+      function writeStore() {
+        try {
+          localStorage.setItem(DB_KEY, JSON.stringify(store));
+        } catch (_) {}
+      }
+
+      function notify(msg) {
+        const bar = document.getElementById("toastBar");
+        if (!bar) return;
+        bar.textContent = msg;
+        bar.classList.add("show");
+        clearTimeout(notify._timer);
+        notify._timer = setTimeout(() => bar.classList.remove("show"), 2200);
+      }
+
+      function esc(text) {
+        return String(text || "")
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;");
+      }
+
+      function updateStats() {
+        const sCodes = document.getElementById("statCodes");
+        const sGames = document.getElementById("statGames");
+        const sEdu = document.getElementById("statEdu");
+        const sMaps = document.getElementById("statMaps");
+        if (sCodes) sCodes.textContent = store.codes.length;
+        if (sGames) sGames.textContent = store.gamesNews.length;
+        if (sEdu) sEdu.textContent = store.eduNews.length;
+        if (sMaps) sMaps.textContent = store.maps.length;
+      }
+
+      function openPage(pageId) {
+        document.querySelectorAll(".page-view").forEach(sec => sec.classList.remove("active"));
+        const target = document.getElementById(pageId);
+        if (target) target.classList.add("active");
+
+        document.querySelectorAll("#navTabs .btn[data-page]").forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.page === pageId);
+        });
+      }
+
+      function renderCodes() {
+        const wrap = document.getElementById("codesContainer");
+        const subBar = document.getElementById("bfSubBar");
+        if (!wrap) return;
+
+        if (subBar) {
+          subBar.style.display = selectedGame === "Blox Fruits" ? "flex" : "none";
+        }
+
+        const q = queryText.trim().toLowerCase();
+        const items = store.codes.filter(c => {
+          const okGame = selectedGame === "الكل" || c.game === selectedGame;
+          const okB
